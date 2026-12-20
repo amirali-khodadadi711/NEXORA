@@ -9,7 +9,7 @@
   <title>NEXORA | Future of Digital Work</title>
 
   <style>
-    :root{
+    :root {
       --bg:#080D16;
       --panel:#111B29;
       --panel2:#172536;
@@ -18,109 +18,279 @@
       --muted:#8996A7;
       --border:#263648;
     }
-    *{box-sizing:border-box}
-    body{
-      margin:0;background:var(--bg);color:#F3F6FA;
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      background:var(--bg);
+      color:#F3F6FA;
       font-family:Tahoma,Arial,sans-serif;
       min-height:100vh;
     }
-    button{font-family:inherit;cursor:pointer}
-    header{
+
+    button { font-family:inherit; cursor:pointer; }
+
+    header {
       padding:19px 17px 15px;
-      display:flex;justify-content:space-between;align-items:center;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
       border-bottom:1px solid var(--border);
       background:linear-gradient(120deg,#101D2B,#080D16);
-      position:sticky;top:0;z-index:5;
+      position:sticky;
+      top:0;
+      z-index:5;
     }
-    .logo{font-size:24px;font-weight:900;letter-spacing:2px}
-    .logo span{color:var(--cyan)}
-    .tagline{font-size:9px;color:var(--muted);margin-top:5px;letter-spacing:1px}
-    .avatar{
-      width:42px;height:42px;border-radius:14px;
-      display:grid;place-items:center;
-      color:var(--cyan);background:#19303A;
-      border:1px solid #32636A;font-weight:bold;
+
+    .logo {
+      font-size:24px;
+      font-weight:900;
+      letter-spacing:2px;
     }
-    main{max-width:850px;margin:auto;padding:18px 15px 95px}
-    .page{display:none}
-    .page.active{display:block}
-    .hero{
-      border:1px solid #28505A;border-radius:22px;padding:25px 20px;
-      background:radial-gradient(circle at 85% 15%,#17404A 0,transparent 40%),
-      linear-gradient(135deg,#172839,#0D1420 70%);
+
+    .logo span { color:var(--cyan); }
+
+    .tagline {
+      font-size:9px;
+      color:var(--muted);
+      margin-top:5px;
+      letter-spacing:1px;
+    }
+
+    .avatar {
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      color:var(--cyan);
+      background:#19303A;
+      border:1px solid #32636A;
+      font-weight:bold;
+    }
+
+    main {
+      max-width:850px;
+      margin:auto;
+      padding:18px 15px 95px;
+    }
+
+    .page { display:none; }
+    .page.active { display:block; }
+
+    .hero {
+      border:1px solid #28505A;
+      border-radius:22px;
+      padding:25px 20px;
+      background:
+        radial-gradient(circle at 85% 15%,#17404A 0,transparent 40%),
+        linear-gradient(135deg,#172839,#0D1420 70%);
       margin-bottom:20px;
     }
-    .eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px}
-    h1{font-size:27px;margin:13px 0 9px}
-    h1 span{color:var(--cyan)}
-    p{color:var(--muted);font-size:13px;line-height:2}
-    .primary{
-      border:0;background:var(--cyan);color:#061217;
-      padding:12px 18px;border-radius:11px;font-weight:bold;
+
+    .eyebrow {
+      color:var(--cyan);
+      font-size:11px;
+      letter-spacing:2px;
     }
-    .secondary{
-      background:#172536;color:#EAF1F7;border:1px solid var(--border);
-      padding:11px 15px;border-radius:11px;
+
+    h1 { font-size:27px; margin:13px 0 9px; }
+    h1 span { color:var(--cyan); }
+
+    p {
+      color:var(--muted);
+      font-size:13px;
+      line-height:2;
     }
-    .section-title{font-size:17px;margin:25px 0 14px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .card{
-      background:var(--panel);border:1px solid var(--border);
-      border-radius:16px;padding:15px;min-width:0;
+
+    .primary {
+      border:0;
+      background:var(--cyan);
+      color:#061217;
+      padding:12px 18px;
+      border-radius:11px;
+      font-weight:bold;
     }
-    .tool{cursor:pointer;transition:.2s}
-    .tool:active{transform:scale(.98)}
-    .tool-icon{
-      width:42px;height:42px;display:grid;place-items:center;
-      border-radius:13px;background:#19343D;color:var(--cyan);
-      font-size:21px;margin-bottom:12px;
+
+    .secondary {
+      background:#172536;
+      color:#EAF1F7;
+      border:1px solid var(--border);
+      padding:11px 15px;
+      border-radius:11px;
     }
-    .card h3{font-size:14px;margin:4px 0 6px}
-    .card p{font-size:11px;margin:0}
-    .badge{
-      display:inline-block;border:1px solid #347078;color:var(--cyan);
-      padding:4px 8px;border-radius:20px;font-size:10px;
+
+    .section-title {
+      font-size:17px;
+      margin:25px 0 14px;
     }
-    .balance{
-      font-size:30px;color:var(--cyan);font-weight:bold;
+
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+
+    .card {
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:15px;
+      min-width:0;
+    }
+
+    .tool {
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .tool:active { transform:scale(.98); }
+
+    .tool-icon {
+      width:42px;
+      height:42px;
+      display:grid;
+      place-items:center;
+      border-radius:13px;
+      background:#19343D;
+      color:var(--cyan);
+      font-size:21px;
+      margin-bottom:12px;
+    }
+
+    .card h3 { font-size:14px; margin:4px 0 6px; }
+    .card p { font-size:11px; margin:0; }
+
+    .badge {
+      display:inline-block;
+      border:1px solid #347078;
+      color:var(--cyan);
+      padding:4px 8px;
+      border-radius:20px;
+      font-size:10px;
+    }
+
+    .balance {
+      font-size:30px;
+      color:var(--cyan);
+      font-weight:bold;
       margin:12px 0;
     }
-    .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .price{font-size:23px;font-weight:bold;color:var(--cyan);margin:12px 0}
-    .plan{margin-bottom:12px}
-    .plan ul{padding-right:18px;color:#C2CDD8;font-size:12px;line-height:2.2}
-    .plan button{width:100%;margin-top:10px}
-    .nav{
-      position:fixed;bottom:0;left:0;right:0;z-index:8;
-      display:flex;justify-content:space-around;
-      background:#101925;border-top:1px solid var(--border);
+
+    .row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+
+    .price {
+      font-size:23px;
+      font-weight:bold;
+      color:var(--cyan);
+      margin:12px 0;
+    }
+
+    .price small {
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .plan { margin-bottom:12px; }
+
+    .plan ul {
+      padding-inline-start:18px;
+      color:#C2CDD8;
+      font-size:12px;
+      line-height:2.2;
+    }
+
+    .plan button {
+      width:100%;
+      margin-top:10px;
+    }
+
+    .nav {
+      position:fixed;
+      bottom:0;
+      left:0;
+      right:0;
+      z-index:8;
+      display:flex;
+      justify-content:space-around;
+      background:#101925;
+      border-top:1px solid var(--border);
       padding:10px 3px calc(10px + env(safe-area-inset-bottom));
     }
-    .nav button{
-      background:none;border:0;color:var(--muted);
-      font-size:10px;display:flex;flex-direction:column;
-      align-items:center;gap:5px;
+
+    .nav button {
+      background:none;
+      border:0;
+      color:var(--muted);
+      font-size:10px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:5px;
     }
-    .nav button span{font-size:19px}
-    .nav button.active{color:var(--cyan)}
-    input,select{
-      width:100%;background:#0B1420;color:white;
-      border:1px solid var(--border);border-radius:10px;
-      padding:12px;margin:8px 0;font-family:inherit;
+
+    .nav button span { font-size:19px; }
+    .nav button .nav-label { font-size:10px; }
+    .nav button.active { color:var(--cyan); }
+
+    input,select {
+      width:100%;
+      background:#0B1420;
+      color:white;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:12px;
+      margin:8px 0;
+      font-family:inherit;
     }
-    .notice{
-      padding:13px;border-radius:12px;background:#172536;
-      border:1px solid var(--border);font-size:12px;
-      color:#C5CBD3;line-height:2;
+
+    select option {
+      background:#0B1420;
+      color:white;
     }
-    .ad{
+
+    .notice {
+      padding:13px;
+      border-radius:12px;
+      background:#172536;
+      border:1px solid var(--border);
+      font-size:12px;
+      color:#C5CBD3;
+      line-height:2;
+    }
+
+    .ad {
       background:linear-gradient(120deg,#182C3A,#111B29);
-      border:1px dashed #4D7781;border-radius:15px;padding:16px;
+      border:1px dashed #4D7781;
+      border-radius:15px;
+      padding:16px;
     }
-    button:disabled{opacity:.5;cursor:not-allowed}
-    footer{text-align:center;color:#647487;font-size:10px;margin-top:35px}
-    @media(min-width:650px){
-      .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+    button:disabled {
+      opacity:.5;
+      cursor:not-allowed;
+    }
+
+    footer {
+      text-align:center;
+      color:#647487;
+      font-size:10px;
+      margin-top:35px;
+    }
+
+    html[dir="ltr"] .plan ul {
+      padding-right:0;
+      padding-left:18px;
+    }
+
+    @media(min-width:650px) {
+      .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
     }
   </style>
 </head>
@@ -141,305 +311,814 @@
   <section class="page active" id="home">
     <div class="hero">
       <div class="eyebrow">WELCOME TO NEXORA</div>
-      <h1>دنیای جدید <span>امکانات دیجیتال</span></h1>
-      <p>ابزارهای هوشمند، خدمات حرفه‌ای و راهکارهای کسب‌وکار؛ همه در یک محیط.</p>
-      <button class="primary" onclick="showPage('tools')">شروع استفاده ←</button>
+      <h1>
+        <span data-i18n="welcome">دنیای جدید</span>
+        <span data-i18n="digital">امکانات دیجیتال</span>
+      </h1>
+      <p data-i18n="heroDescription">ابزارهای هوشمند، خدمات حرفه‌ای و راهکارهای کسب‌وکار؛ همه در یک محیط.</p>
+      <button class="primary" onclick="showPage('tools')" data-i18n="start">شروع استفاده ←</button>
     </div>
 
     <div class="row">
-      <h2 class="section-title" id="homePopular">خدمات محبوب</h2>
+      <h2 class="section-title" data-i18n="popular">خدمات محبوب</h2>
       <span class="badge">NEXORA AI</span>
     </div>
 
     <div class="grid">
       <div class="card tool" onclick="showPage('tools')">
         <div class="tool-icon">✦</div>
-        <h3>هوش مصنوعی</h3>
-        <p>متن، ترجمه و دستیار هوشمند</p>
+        <h3 data-i18n="aiService">هوش مصنوعی</h3>
+        <p data-i18n="aiServiceDesc">متن، ترجمه و دستیار هوشمند</p>
       </div>
+
       <div class="card tool" onclick="showPage('tools')">
         <div class="tool-icon">▤</div>
-        <h3>ابزار اسناد</h3>
-        <p>مدیریت و پردازش PDF</p>
+        <h3 data-i18n="documentService">ابزار اسناد</h3>
+        <p data-i18n="documentServiceDesc">مدیریت و پردازش PDF</p>
       </div>
+
       <div class="card tool" onclick="showPage('tools')">
         <div class="tool-icon">◈</div>
-        <h3>استودیوی تصویر</h3>
-        <p>ویرایش و تولید تصاویر</p>
+        <h3 data-i18n="imageService">استودیوی تصویر</h3>
+        <p data-i18n="imageServiceDesc">ویرایش و تولید تصاویر</p>
       </div>
+
       <div class="card tool" onclick="showPage('tools')">
         <div class="tool-icon">▷</div>
-        <h3>ویدئو و صدا</h3>
-        <p>ابزارهای صوتی و تصویری</p>
+        <h3 data-i18n="mediaService">ویدئو و صدا</h3>
+        <p data-i18n="mediaServiceDesc">ابزارهای صوتی و تصویری</p>
       </div>
     </div>
 
-    <h2 class="section-title" id="homeAccount">حساب شما</h2>
+    <h2 class="section-title" data-i18n="yourAccount">حساب شما</h2>
+
     <div class="card">
       <div class="row">
         <div>
-          <div class="badge">اعتبار نمایشی</div>
-          <div class="balance" id="homeBalance">۱۵۰</div>
-          <p>اعتبار حساب</p>
+          <div class="badge" data-i18n="demoCredits">اعتبار نمایشی</div>
+          <div class="balance" id="homeBalance">150</div>
+          <p data-i18n="accountCredits">اعتبار حساب</p>
         </div>
-        <button class="secondary" onclick="showPage('wallet')">کیف پول</button>
+        <button class="secondary" onclick="showPage('wallet')" data-i18n="wallet">کیف پول</button>
       </div>
     </div>
 
-    <h2 class="section-title" id="homeSpecial">پیشنهاد ویژه</h2>
+    <h2 class="section-title" data-i18n="specialOffer">پیشنهاد ویژه</h2>
+
     <div class="ad">
       <div class="badge">NEXORA ADS</div>
-      <h3>جایگاه تبلیغاتی ویژه</h3>
-      <p>تبلیغات فقط برای شرکت‌ها و برندهای معتبر، پس از تأیید مدیریت.</p>
+      <h3 data-i18n="adTitle">جایگاه تبلیغاتی ویژه</h3>
+      <p data-i18n="adDescription">تبلیغات فقط برای شرکت‌ها و برندهای معتبر، پس از تأیید مدیریت.</p>
     </div>
   </section>
 
   <!-- TOOLS -->
   <section class="page" id="tools">
-    <h2>مرکز ابزارهای NEXORA</h2>
-    <p>ابزار موردنظر خود را انتخاب کنید.</p>
+    <h2 data-i18n="toolCenter">مرکز ابزارهای NEXORA</h2>
+    <p data-i18n="chooseTool">ابزار موردنظر خود را انتخاب کنید.</p>
+
     <div class="grid">
-      <div class="card tool"><div class="tool-icon">✦</div><h3>تولید متن AI</h3><p>۲ اعتبار</p></div>
-      <div class="card tool"><div class="tool-icon">文</div><h3>ترجمه</h3><p>۱ اعتبار</p></div>
-      <div class="card tool"><div class="tool-icon">▤</div><h3>خلاصه‌سازی PDF</h3><p>۵ اعتبار</p></div>
-      <div class="card tool"><div class="tool-icon">◈</div><h3>تولید تصویر AI</h3><p>۲۰ اعتبار</p></div>
-      <div class="card tool"><div class="tool-icon">✂</div><h3>حذف پس‌زمینه</h3><p>۵ اعتبار</p></div>
-      <div class="card tool"><div class="tool-icon">♫</div><h3>تبدیل صدا به متن</h3><p>۵ اعتبار</p></div>
-      <div class="card tool"><div class="tool-icon">⌘</div><h3>برنامه‌نویسی</h3><p>ابزار حرفه‌ای</p></div>
-      <div class="card tool"><div class="tool-icon">▥</div><h3>تحلیل کسب‌وکار</h3><p>ابزار حرفه‌ای</p></div>
+      <div class="card tool">
+        <div class="tool-icon">✦</div>
+        <h3 data-i18n="textAI">تولید متن AI</h3>
+        <p data-i18n="credits2">۲ اعتبار</p>
+      </div>
+
+      <div class="card tool">
+        <div class="tool-icon">文</div>
+        <h3 data-i18n="translation">ترجمه</h3>
+        <p data-i18n="credits1">۱ اعتبار</p>
+      </div>
+
+      <div class="card tool">
+        <div class="tool-icon">▤</div>
+        <h3 data-i18n="pdfSummary">خلاصه‌سازی PDF</h3>
+        <p data-i18n="credits5">۵ اعتبار</p>
+      </div>
+
+      <div class="card tool">
+        <div class="tool-icon">◈</div>
+        <h3 data-i18n="imageAI">تولید تصویر AI</h3>
+        <p data-i18n="credits20">۲۰ اعتبار</p>
+      </div>
+
+      <div class="card tool">
+        <div class="tool-icon">✂</div>
+        <h3 data-i18n="backgroundRemoval">حذف پس‌زمینه</h3>
+        <p data-i18n="credits5">۵ اعتبار</p>
+      </div>
+
+      <div class="card tool">
+        <div class="tool-icon">♫</div>
+        <h3 data-i18n="speechToText">تبدیل صدا به متن</h3>
+        <p data-i18n="credits5">۵ اعتبار</p>
+      </div>
+
+      <div class="card tool">
+        <div class="tool-icon">⌘</div>
+        <h3 data-i18n="programming">برنامه‌نویسی</h3>
+        <p data-i18n="proTool">ابزار حرفه‌ای</p>
+      </div>
+
+      <div class="card tool">
+        <div class="tool-icon">▥</div>
+        <h3 data-i18n="businessAnalysis">تحلیل کسب‌وکار</h3>
+        <p data-i18n="proTool">ابزار حرفه‌ای</p>
+      </div>
     </div>
-    <div class="notice" style="margin-top:18px">
+
+    <div class="notice" style="margin-top:18px" data-i18n="toolsNotice">
       اجرای واقعی ابزارها پس از اتصال سرویس‌های پردازشی و هوش مصنوعی فعال خواهد شد.
     </div>
   </section>
 
   <!-- SUBSCRIPTIONS -->
   <section class="page" id="plans">
-    <h2>اشتراک‌های NEXORA</h2>
-    <p>پلن متناسب با نیاز خود را انتخاب کنید.</p>
+    <h2 data-i18n="subscriptions">اشتراک‌های NEXORA</h2>
+    <p data-i18n="choosePlan">پلن متناسب با نیاز خود را انتخاب کنید.</p>
 
     <div class="card plan">
-      <div class="row"><h3>STARTER</h3><span class="badge">اقتصادی</span></div>
-      <div class="price">$4.99 <small>/ ماه</small></div>
-      <p>۱۰۰۰ اعتبار ماهانه + ۱۵ اعتبار هدیه ماهانه</p>
-      <ul><li>ابزارهای پایه و پیشرفته متن</li><li>پردازش اسناد</li><li>بدون تبلیغات</li></ul>
-      <button class="secondary" onclick="choosePlan('STARTER')">انتخاب STARTER</button>
+      <div class="row">
+        <h3>STARTER</h3>
+        <span class="badge" data-i18n="economical">اقتصادی</span>
+      </div>
+      <div class="price">$4.99 <small data-i18n="perMonth">/ ماه</small></div>
+      <p data-i18n="starterCredits">۱۰۰۰ اعتبار ماهانه + ۱۵ اعتبار هدیه ماهانه</p>
+      <ul>
+        <li data-i18n="starterFeature1">ابزارهای پایه و پیشرفته متن</li>
+        <li data-i18n="starterFeature2">پردازش اسناد</li>
+        <li data-i18n="noAds">بدون تبلیغات</li>
+      </ul>
+      <button class="secondary" onclick="choosePlan('STARTER')" data-i18n="selectStarter">انتخاب STARTER</button>
     </div>
 
     <div class="card plan">
-      <div class="row"><h3>PRO</h3><span class="badge">حرفه‌ای</span></div>
-      <div class="price">$14.99 <small>/ ماه</small></div>
-      <p>۵۰۰۰ اعتبار ماهانه + ۱۵ اعتبار هدیه ماهانه</p>
-      <ul><li>مدل‌های پیشرفته هوش مصنوعی</li><li>تصویر، صدا و ویدئو</li><li>تحلیل اسناد و برنامه‌نویسی</li><li>بدون تبلیغات</li></ul>
-      <button class="primary" onclick="choosePlan('PRO')">انتخاب PRO</button>
+      <div class="row">
+        <h3>PRO</h3>
+        <span class="badge" data-i18n="professional">حرفه‌ای</span>
+      </div>
+      <div class="price">$14.99 <small data-i18n="perMonth">/ ماه</small></div>
+      <p data-i18n="proCredits">۵۰۰۰ اعتبار ماهانه + ۱۵ اعتبار هدیه ماهانه</p>
+      <ul>
+        <li data-i18n="proFeature1">مدل‌های پیشرفته هوش مصنوعی</li>
+        <li data-i18n="proFeature2">تصویر، صدا و ویدئو</li>
+        <li data-i18n="proFeature3">تحلیل اسناد و برنامه‌نویسی</li>
+        <li data-i18n="noAds">بدون تبلیغات</li>
+      </ul>
+      <button class="primary" onclick="choosePlan('PRO')" data-i18n="selectPro">انتخاب PRO</button>
     </div>
 
     <div class="card plan">
-      <div class="row"><h3>BUSINESS</h3><span class="badge">تجاری</span></div>
-      <div class="price">$39.99 <small>/ ماه</small></div>
-      <p>۱۵۰۰۰ اعتبار ماهانه + ۱۵ اعتبار هدیه ماهانه</p>
-      <ul><li>تمام امکانات PRO</li><li>فضای کاری اختصاصی</li><li>مدیریت اعضای تیم</li><li>اتوماسیون و گزارش‌سازی</li><li>بدون تبلیغات</li></ul>
-      <button class="secondary" onclick="choosePlan('BUSINESS')">انتخاب BUSINESS</button>
+      <div class="row">
+        <h3>BUSINESS</h3>
+        <span class="badge" data-i18n="business">تجاری</span>
+      </div>
+      <div class="price">$39.99 <small data-i18n="perMonth">/ ماه</small></div>
+      <p data-i18n="businessCredits">۱۵۰۰۰ اعتبار ماهانه + ۱۵ اعتبار هدیه ماهانه</p>
+      <ul>
+        <li data-i18n="businessFeature1">تمام امکانات PRO</li>
+        <li data-i18n="businessFeature2">فضای کاری اختصاصی</li>
+        <li data-i18n="businessFeature3">مدیریت اعضای تیم</li>
+        <li data-i18n="businessFeature4">اتوماسیون و گزارش‌سازی</li>
+        <li data-i18n="noAds">بدون تبلیغات</li>
+      </ul>
+      <button class="secondary" onclick="choosePlan('BUSINESS')" data-i18n="selectBusiness">انتخاب BUSINESS</button>
     </div>
 
-    <div class="notice">نسخه FREE رایگان است و ۱۵ اعتبار هدیه ماهانه دریافت می‌کند. کاربران جدید نیز ۱۵۰ اعتبار هدیه ورود دریافت می‌کنند.</div>
+    <div class="notice" data-i18n="freeNotice">
+      نسخه FREE رایگان است و ۱۵ اعتبار هدیه ماهانه دریافت می‌کند. کاربران جدید نیز ۱۵۰ اعتبار هدیه ورود دریافت می‌کنند.
+    </div>
   </section>
 
   <!-- WALLET -->
   <section class="page" id="wallet">
-    <h2>کیف پول من</h2>
+    <h2 data-i18n="myWallet">کیف پول من</h2>
+
     <div class="card">
-      <p>موجودی نمایشی اعتبار</p>
-      <div class="balance" id="walletBalance">۱۵۰</div>
+      <p data-i18n="demoBalance">موجودی نمایشی اعتبار</p>
+      <div class="balance" id="walletBalance">150</div>
       <span class="badge">NEXORA CREDITS</span>
     </div>
 
-    <h3 class="section-title">بسته‌های خرید اعتبار</h3>
+    <h3 class="section-title" data-i18n="packages">بسته‌های خرید اعتبار</h3>
+
     <div class="grid">
-      <div class="card"><h3>MINI</h3><div class="price">$2.49</div><p>۵۰۰ اعتبار</p><button class="secondary" onclick="buyCredits('MINI')">انتخاب</button></div>
-      <div class="card"><h3>BASIC</h3><div class="price">$4.49</div><p>۱۰۰۰ اعتبار</p><button class="secondary" onclick="buyCredits('BASIC')">انتخاب</button></div>
-      <div class="card"><h3>PLUS</h3><div class="price">$9.99</div><p>۲۵۰۰ اعتبار</p><button class="secondary" onclick="buyCredits('PLUS')">انتخاب</button></div>
-      <div class="card"><h3>PREMIUM</h3><div class="price">$19.99</div><p>۶۰۰۰ اعتبار</p><button class="secondary" onclick="buyCredits('PREMIUM')">انتخاب</button></div>
-      <div class="card"><h3>ULTRA</h3><div class="price">$39.99</div><p>۱۵۰۰۰ اعتبار</p><button class="secondary" onclick="buyCredits('ULTRA')">انتخاب</button></div>
+      <div class="card">
+        <h3>MINI</h3>
+        <div class="price">$2.49</div>
+        <p data-i18n="pack500">۵۰۰ اعتبار</p>
+        <button class="secondary" onclick="buyCredits('MINI')" data-i18n="select">انتخاب</button>
+      </div>
+
+      <div class="card">
+        <h3>BASIC</h3>
+        <div class="price">$4.49</div>
+        <p data-i18n="pack1000">۱۰۰۰ اعتبار</p>
+        <button class="secondary" onclick="buyCredits('BASIC')" data-i18n="select">انتخاب</button>
+      </div>
+
+      <div class="card">
+        <h3>PLUS</h3>
+        <div class="price">$9.99</div>
+        <p data-i18n="pack2500">۲۵۰۰ اعتبار</p>
+        <button class="secondary" onclick="buyCredits('PLUS')" data-i18n="select">انتخاب</button>
+      </div>
+
+      <div class="card">
+        <h3>PREMIUM</h3>
+        <div class="price">$19.99</div>
+        <p data-i18n="pack6000">۶۰۰۰ اعتبار</p>
+        <button class="secondary" onclick="buyCredits('PREMIUM')" data-i18n="select">انتخاب</button>
+      </div>
+
+      <div class="card">
+        <h3>ULTRA</h3>
+        <div class="price">$39.99</div>
+        <p data-i18n="pack15000">۱۵۰۰۰ اعتبار</p>
+        <button class="secondary" onclick="buyCredits('ULTRA')" data-i18n="select">انتخاب</button>
+      </div>
     </div>
-    <p class="notice">خریدها در این نسخه نمایشی هستند و هنوز پرداخت واقعی انجام نمی‌شود.</p>
+
+    <p class="notice" data-i18n="purchaseNotice">
+      خریدها در این نسخه نمایشی هستند و هنوز پرداخت واقعی انجام نمی‌شود.
+    </p>
   </section>
 
   <!-- PROFILE -->
   <section class="page" id="profile">
-    <h2 id="profileTitle">حساب کاربری</h2>
+    <h2 data-i18n="profileTitle">حساب کاربری</h2>
+
     <div class="card">
       <div class="avatar">N</div>
       <h3 id="telegramName">کاربر NEXORA</h3>
-      <p>پلن فعلی: FREE</p>
-      <p>اعتبار: <span id="profileBalance">۱۵۰</span></p>
+      <p><span data-i18n="currentPlan">پلن فعلی:</span> FREE</p>
+      <p>
+        <span data-i18n="creditsLabel">اعتبار:</span>
+        <span id="profileBalance">150</span>
+      </p>
     </div>
 
-    <h3 class="section-title" id="profileSettings">تنظیمات</h3>
+    <h3 class="section-title" data-i18n="settings">تنظیمات</h3>
+
     <div class="card">
-      <p id="languageLabel">زبان برنامه</p>
+      <p data-i18n="appLanguage">زبان برنامه</p>
+
       <select id="language">
         <option value="fa">فارسی</option>
         <option value="en">English</option>
         <option value="ar">العربية</option>
         <option value="ja">日本語</option>
       </select>
-      <p id="supportLabel">پشتیبانی NEXORA</p>
-      <button class="secondary" id="supportButton" onclick="alert('بخش پشتیبانی در نسخه بعدی فعال می‌شود.')">ارتباط با پشتیبانی</button>
+
+      <p data-i18n="support">پشتیبانی NEXORA</p>
+
+      <button class="secondary" id="supportButton" onclick="showSupportMessage()" data-i18n="contact">
+        ارتباط با پشتیبانی
+      </button>
     </div>
   </section>
 
   <footer>NEXORA © 2026 · THE FUTURE OF DIGITAL WORK</footer>
+
 </main>
 
 <nav class="nav">
-  <button class="active" data-page="home" onclick="showPage('home',this)"><span>⌂</span><span class="nav-label">خانه</span></button>
-  <button data-page="tools" onclick="showPage('tools',this)"><span>✦</span><span class="nav-label">ابزارها</span></button>
-  <button data-page="plans" onclick="showPage('plans',this)"><span>◇</span><span class="nav-label">اشتراک</span></button>
-  <button data-page="wallet" onclick="showPage('wallet',this)"><span>▣</span><span class="nav-label">کیف پول</span></button>
-  <button data-page="profile" onclick="showPage('profile',this)"><span>◎</span><span class="nav-label">حساب</span></button>
+  <button class="active" data-page="home" onclick="showPage('home',this)">
+    <span>⌂</span><span class="nav-label" data-i18n="home">خانه</span>
+  </button>
+
+  <button data-page="tools" onclick="showPage('tools',this)">
+    <span>✦</span><span class="nav-label" data-i18n="tools">ابزارها</span>
+  </button>
+
+  <button data-page="plans" onclick="showPage('plans',this)">
+    <span>◇</span><span class="nav-label" data-i18n="plans">اشتراک</span>
+  </button>
+
+  <button data-page="wallet" onclick="showPage('wallet',this)">
+    <span>▣</span><span class="nav-label" data-i18n="wallet">کیف پول</span>
+  </button>
+
+  <button data-page="profile" onclick="showPage('profile',this)">
+    <span>◎</span><span class="nav-label" data-i18n="profile">حساب</span>
+  </button>
 </nav>
 
 <script>
 let demoBalance = 150;
+let currentLanguage = "fa";
 
 const translations = {
   fa: {
-    home:"خانه", tools:"ابزارها", plans:"اشتراک", wallet:"کیف پول", profile:"حساب",
-    welcome:"دنیای جدید", digital:"امکانات دیجیتال",
-    popular:"خدمات محبوب", account:"حساب شما", balance:"اعتبار حساب",
-    special:"پیشنهاد ویژه", toolCenter:"مرکز ابزارهای NEXORA",
+    home:"خانه",
+    tools:"ابزارها",
+    plans:"اشتراک",
+    wallet:"کیف پول",
+    profile:"حساب",
+    welcome:"دنیای جدید",
+    digital:"امکانات دیجیتال",
+    heroDescription:"ابزارهای هوشمند، خدمات حرفه‌ای و راهکارهای کسب‌وکار؛ همه در یک محیط.",
+    start:"شروع استفاده ←",
+    popular:"خدمات محبوب",
+    aiService:"هوش مصنوعی",
+    aiServiceDesc:"متن، ترجمه و دستیار هوشمند",
+    documentService:"ابزار اسناد",
+    documentServiceDesc:"مدیریت و پردازش PDF",
+    imageService:"استودیوی تصویر",
+    imageServiceDesc:"ویرایش و تولید تصاویر",
+    mediaService:"ویدئو و صدا",
+    mediaServiceDesc:"ابزارهای صوتی و تصویری",
+    yourAccount:"حساب شما",
+    demoCredits:"اعتبار نمایشی",
+    accountCredits:"اعتبار حساب",
+    specialOffer:"پیشنهاد ویژه",
+    adTitle:"جایگاه تبلیغاتی ویژه",
+    adDescription:"تبلیغات فقط برای شرکت‌ها و برندهای معتبر، پس از تأیید مدیریت.",
+    toolCenter:"مرکز ابزارهای NEXORA",
     chooseTool:"ابزار موردنظر خود را انتخاب کنید.",
+    textAI:"تولید متن AI",
+    translation:"ترجمه",
+    pdfSummary:"خلاصه‌سازی PDF",
+    imageAI:"تولید تصویر AI",
+    backgroundRemoval:"حذف پس‌زمینه",
+    speechToText:"تبدیل صدا به متن",
+    programming:"برنامه‌نویسی",
+    businessAnalysis:"تحلیل کسب‌وکار",
+    credits1:"۱ اعتبار",
+    credits2:"۲ اعتبار",
+    credits5:"۵ اعتبار",
+    credits20:"۲۰ اعتبار",
+    proTool:"ابزار حرفه‌ای",
+    toolsNotice:"اجرای واقعی ابزارها پس از اتصال سرویس‌های پردازشی و هوش مصنوعی فعال خواهد شد.",
     subscriptions:"اشتراک‌های NEXORA",
     choosePlan:"پلن متناسب با نیاز خود را انتخاب کنید.",
-    myWallet:"کیف پول من", packages:"بسته‌های خرید اعتبار",
-    settings:"تنظیمات", language:"زبان برنامه",
-    support:"پشتیبانی NEXORA", profileTitle:"حساب کاربری",
-    start:"شروع استفاده ←", contact:"ارتباط با پشتیبانی"
+    economical:"اقتصادی",
+    professional:"حرفه‌ای",
+    business:"تجاری",
+    perMonth:"/ ماه",
+    starterCredits:"۱۰۰۰ اعتبار ماهانه + ۱۵ اعتبار هدیه ماهانه",
+    starterFeature1:"ابزارهای پایه و پیشرفته متن",
+    starterFeature2:"پردازش اسناد",
+    noAds:"بدون تبلیغات",
+    selectStarter:"انتخاب STARTER",
+    proCredits:"۵۰۰۰ اعتبار ماهانه + ۱۵ اعتبار هدیه ماهانه",
+    proFeature1:"مدل‌های پیشرفته هوش مصنوعی",
+    proFeature2:"تصویر، صدا و ویدئو",
+    proFeature3:"تحلیل اسناد و برنامه‌نویسی",
+    selectPro:"انتخاب PRO",
+    businessCredits:"۱۵۰۰۰ اعتبار ماهانه + ۱۵ اعتبار هدیه ماهانه",
+    businessFeature1:"تمام امکانات PRO",
+    businessFeature2:"فضای کاری اختصاصی",
+    businessFeature3:"مدیریت اعضای تیم",
+    businessFeature4:"اتوماسیون و گزارش‌سازی",
+    selectBusiness:"انتخاب BUSINESS",
+    freeNotice:"نسخه FREE رایگان است و ۱۵ اعتبار هدیه ماهانه دریافت می‌کند. کاربران جدید نیز ۱۵۰ اعتبار هدیه ورود دریافت می‌کنند.",
+    myWallet:"کیف پول من",
+    demoBalance:"موجودی نمایشی اعتبار",
+    packages:"بسته‌های خرید اعتبار",
+    pack500:"۵۰۰ اعتبار",
+    pack1000:"۱۰۰۰ اعتبار",
+    pack2500:"۲۵۰۰ اعتبار",
+    pack6000:"۶۰۰۰ اعتبار",
+    pack15000:"۱۵۰۰۰ اعتبار",
+    select:"انتخاب",
+    purchaseNotice:"خریدها در این نسخه نمایشی هستند و هنوز پرداخت واقعی انجام نمی‌شود.",
+    profileTitle:"حساب کاربری",
+    currentPlan:"پلن فعلی:",
+    creditsLabel:"اعتبار:",
+    settings:"تنظیمات",
+    appLanguage:"زبان برنامه",
+    support:"پشتیبانی NEXORA",
+    contact:"ارتباط با پشتیبانی",
+    supportMessage:"بخش پشتیبانی در نسخه بعدی فعال می‌شود.",
+    planSelected:"پلن انتخاب شد. اتصال پرداخت واقعی در مرحله بعد انجام می‌شود.",
+    packageSelected:"بسته انتخاب شد. خرید واقعی هنوز فعال نشده است.",
+    user:"کاربر NEXORA"
   },
+
   en: {
-    home:"Home", tools:"Tools", plans:"Plans", wallet:"Wallet", profile:"Account",
-    welcome:"A New World", digital:"Digital Possibilities",
-    popular:"Popular Services", account:"Your Account", balance:"Account Credits",
-    special:"Special Offer", toolCenter:"NEXORA Tools Center",
-    chooseTool:"Choose your desired tool.",
+    home:"Home",
+    tools:"Tools",
+    plans:"Plans",
+    wallet:"Wallet",
+    profile:"Account",
+    welcome:"A New World",
+    digital:"Digital Possibilities",
+    heroDescription:"Smart tools, professional services and business solutions — all in one place.",
+    start:"Get Started →",
+    popular:"Popular Services",
+    aiService:"Artificial Intelligence",
+    aiServiceDesc:"Text, translation and smart assistant",
+    documentService:"Document Tools",
+    documentServiceDesc:"PDF management and processing",
+    imageService:"Image Studio",
+    imageServiceDesc:"Image editing and generation",
+    mediaService:"Video and Audio",
+    mediaServiceDesc:"Audio and visual tools",
+    yourAccount:"Your Account",
+    demoCredits:"Demo Credits",
+    accountCredits:"Account Credits",
+    specialOffer:"Special Offer",
+    adTitle:"Premium Advertising Space",
+    adDescription:"Advertising is available only for approved companies and trusted brands.",
+    toolCenter:"NEXORA Tools Center",
+    chooseTool:"Choose the tool you need.",
+    textAI:"AI Text Generation",
+    translation:"Translation",
+    pdfSummary:"PDF Summarization",
+    imageAI:"AI Image Generation",
+    backgroundRemoval:"Background Removal",
+    speechToText:"Speech to Text",
+    programming:"Programming",
+    businessAnalysis:"Business Analysis",
+    credits1:"1 credit",
+    credits2:"2 credits",
+    credits5:"5 credits",
+    credits20:"20 credits",
+    proTool:"Professional tool",
+    toolsNotice:"Tools will become fully operational after connecting processing and AI services.",
     subscriptions:"NEXORA Plans",
     choosePlan:"Choose a plan that suits your needs.",
-    myWallet:"My Wallet", packages:"Credit Packages",
-    settings:"Settings", language:"App Language",
-    support:"NEXORA Support", profileTitle:"User Account",
-    start:"Get Started →", contact:"Contact Support"
+    economical:"Economical",
+    professional:"Professional",
+    business:"Business",
+    perMonth:"/ month",
+    starterCredits:"1,000 monthly credits + 15 monthly bonus credits",
+    starterFeature1:"Basic and advanced text tools",
+    starterFeature2:"Document processing",
+    noAds:"No advertisements",
+    selectStarter:"Choose STARTER",
+    proCredits:"5,000 monthly credits + 15 monthly bonus credits",
+    proFeature1:"Advanced AI models",
+    proFeature2:"Image, audio and video tools",
+    proFeature3:"Document analysis and programming",
+    selectPro:"Choose PRO",
+    businessCredits:"15,000 monthly credits + 15 monthly bonus credits",
+    businessFeature1:"All PRO features",
+    businessFeature2:"Dedicated workspace",
+    businessFeature3:"Team member management",
+    businessFeature4:"Automation and reporting",
+    selectBusiness:"Choose BUSINESS",
+    freeNotice:"The FREE plan includes 15 monthly bonus credits. New users also receive 150 welcome credits.",
+    myWallet:"My Wallet",
+    demoBalance:"Demo Credit Balance",
+    packages:"Credit Packages",
+    pack500:"500 credits",
+    pack1000:"1,000 credits",
+    pack2500:"2,500 credits",
+    pack6000:"6,000 credits",
+    pack15000:"15,000 credits",
+    select:"Select",
+    purchaseNotice:"Purchases in this version are demonstrations. Real payments are not active yet.",
+    profileTitle:"User Account",
+    currentPlan:"Current plan:",
+    creditsLabel:"Credits:",
+    settings:"Settings",
+    appLanguage:"App Language",
+    support:"NEXORA Support",
+    contact:"Contact Support",
+    supportMessage:"The support section will be available in a future version.",
+    planSelected:"Plan selected. Real payment integration will be added in a future step.",
+    packageSelected:"Package selected. Real purchases are not available yet.",
+    user:"NEXORA User"
   },
+
   ar: {
-    home:"الرئيسية", tools:"الأدوات", plans:"الاشتراكات", wallet:"المحفظة", profile:"الحساب",
-    welcome:"عالم جديد", digital:"الإمكانيات الرقمية",
-    popular:"الخدمات الشائعة", account:"حسابك", balance:"رصيد الحساب",
-    special:"عرض خاص", toolCenter:"مركز أدوات NEXORA",
-    chooseTool:"اختر الأداة التي تريدها.",
+    home:"الرئيسية",
+    tools:"الأدوات",
+    plans:"الاشتراكات",
+    wallet:"المحفظة",
+    profile:"الحساب",
+    welcome:"عالم جديد",
+    digital:"الإمكانيات الرقمية",
+    heroDescription:"أدوات ذكية وخدمات احترافية وحلول للأعمال، كلها في مكان واحد.",
+    start:"ابدأ الاستخدام ←",
+    popular:"الخدمات الشائعة",
+    aiService:"الذكاء الاصطناعي",
+    aiServiceDesc:"النصوص والترجمة والمساعد الذكي",
+    documentService:"أدوات المستندات",
+    documentServiceDesc:"إدارة ملفات PDF ومعالجتها",
+    imageService:"استوديو الصور",
+    imageServiceDesc:"تعديل الصور وإنشاؤها",
+    mediaService:"الفيديو والصوت",
+    mediaServiceDesc:"أدوات الصوت والصورة",
+    yourAccount:"حسابك",
+    demoCredits:"رصيد تجريبي",
+    accountCredits:"رصيد الحساب",
+    specialOffer:"عرض خاص",
+    adTitle:"مساحة إعلانية مميزة",
+    adDescription:"الإعلانات متاحة فقط للشركات والعلامات التجارية المعتمدة بعد موافقة الإدارة.",
+    toolCenter:"مركز أدوات NEXORA",
+    chooseTool:"اختر الأداة التي تحتاجها.",
+    textAI:"إنشاء النصوص بالذكاء الاصطناعي",
+    translation:"الترجمة",
+    pdfSummary:"تلخيص PDF",
+    imageAI:"إنشاء الصور بالذكاء الاصطناعي",
+    backgroundRemoval:"إزالة الخلفية",
+    speechToText:"تحويل الصوت إلى نص",
+    programming:"البرمجة",
+    businessAnalysis:"تحليل الأعمال",
+    credits1:"رصيد واحد",
+    credits2:"رصيدان",
+    credits5:"٥ أرصدة",
+    credits20:"٢٠ رصيدًا",
+    proTool:"أداة احترافية",
+    toolsNotice:"سيتم تفعيل الأدوات بالكامل بعد ربط خدمات المعالجة والذكاء الاصطناعي.",
     subscriptions:"اشتراكات NEXORA",
-    choosePlan:"اختر الخطة المناسبة لك.",
-    myWallet:"محفظتي", packages:"باقات الرصيد",
-    settings:"الإعدادات", language:"لغة التطبيق",
-    support:"دعم NEXORA", profileTitle:"حساب المستخدم",
-    start:"ابدأ الاستخدام ←", contact:"اتصل بالدعم"
+    choosePlan:"اختر الخطة المناسبة لاحتياجاتك.",
+    economical:"اقتصادية",
+    professional:"احترافية",
+    business:"للأعمال",
+    perMonth:"/ شهر",
+    starterCredits:"١٠٠٠ رصيد شهريًا + ١٥ رصيدًا إضافيًا شهريًا",
+    starterFeature1:"أدوات النصوص الأساسية والمتقدمة",
+    starterFeature2:"معالجة المستندات",
+    noAds:"بدون إعلانات",
+    selectStarter:"اختيار STARTER",
+    proCredits:"٥٠٠٠ رصيد شهريًا + ١٥ رصيدًا إضافيًا شهريًا",
+    proFeature1:"نماذج ذكاء اصطناعي متقدمة",
+    proFeature2:"أدوات الصور والصوت والفيديو",
+    proFeature3:"تحليل المستندات والبرمجة",
+    selectPro:"اختيار PRO",
+    businessCredits:"١٥٠٠٠ رصيد شهريًا + ١٥ رصيدًا إضافيًا شهريًا",
+    businessFeature1:"جميع ميزات PRO",
+    businessFeature2:"مساحة عمل مخصصة",
+    businessFeature3:"إدارة أعضاء الفريق",
+    businessFeature4:"الأتمتة وإعداد التقارير",
+    selectBusiness:"اختيار BUSINESS",
+    freeNotice:"تتضمن الخطة المجانية ١٥ رصيدًا إضافيًا شهريًا. ويحصل المستخدمون الجدد أيضًا على ١٥٠ رصيدًا ترحيبيًا.",
+    myWallet:"محفظتي",
+    demoBalance:"رصيد تجريبي",
+    packages:"باقات شراء الرصيد",
+    pack500:"٥٠٠ رصيد",
+    pack1000:"١٠٠٠ رصيد",
+    pack2500:"٢٥٠٠ رصيد",
+    pack6000:"٦٠٠٠ رصيد",
+    pack15000:"١٥٠٠٠ رصيد",
+    select:"اختيار",
+    purchaseNotice:"عمليات الشراء في هذه النسخة تجريبية، ولم يتم تفعيل الدفع الحقيقي بعد.",
+    profileTitle:"حساب المستخدم",
+    currentPlan:"الخطة الحالية:",
+    creditsLabel:"الرصيد:",
+    settings:"الإعدادات",
+    appLanguage:"لغة التطبيق",
+    support:"دعم NEXORA",
+    contact:"التواصل مع الدعم",
+    supportMessage:"سيتم تفعيل قسم الدعم في إصدار قادم.",
+    planSelected:"تم اختيار الخطة. ستتم إضافة الدفع الحقيقي في مرحلة لاحقة.",
+    packageSelected:"تم اختيار الباقة. الشراء الحقيقي غير متاح حاليًا.",
+    user:"مستخدم NEXORA"
   },
+
   ja: {
-    home:"ホーム", tools:"ツール", plans:"プラン", wallet:"ウォレット", profile:"アカウント",
-    welcome:"新しい世界", digital:"デジタルの可能性",
-    popular:"人気サービス", account:"あなたのアカウント", balance:"アカウント残高",
-    special:"特別オファー", toolCenter:"NEXORAツールセンター",
-    chooseTool:"ツールを選択してください。",
+    home:"ホーム",
+    tools:"ツール",
+    plans:"プラン",
+    wallet:"ウォレット",
+    profile:"アカウント",
+    welcome:"新しい世界",
+    digital:"デジタルの可能性",
+    heroDescription:"スマートツール、プロフェッショナルサービス、ビジネスソリューションをひとつの場所に。",
+    start:"利用を開始 →",
+    popular:"人気サービス",
+    aiService:"人工知能",
+    aiServiceDesc:"文章、翻訳、スマートアシスタント",
+    documentService:"ドキュメントツール",
+    documentServiceDesc:"PDFの管理と処理",
+    imageService:"画像スタジオ",
+    imageServiceDesc:"画像の編集と生成",
+    mediaService:"動画と音声",
+    mediaServiceDesc:"音声・映像ツール",
+    yourAccount:"アカウント",
+    demoCredits:"デモクレジット",
+    accountCredits:"アカウント残高",
+    specialOffer:"特別オファー",
+    adTitle:"プレミアム広告スペース",
+    adDescription:"広告は管理者の承認を受けた企業やブランドのみ利用できます。",
+    toolCenter:"NEXORAツールセンター",
+    chooseTool:"使用するツールを選択してください。",
+    textAI:"AI文章生成",
+    translation:"翻訳",
+    pdfSummary:"PDF要約",
+    imageAI:"AI画像生成",
+    backgroundRemoval:"背景の削除",
+    speechToText:"音声からテキストへ",
+    programming:"プログラミング",
+    businessAnalysis:"ビジネス分析",
+    credits1:"1クレジット",
+    credits2:"2クレジット",
+    credits5:"5クレジット",
+    credits20:"20クレジット",
+    proTool:"プロ向けツール",
+    toolsNotice:"処理サービスとAIサービスを接続すると、ツールが利用可能になります。",
     subscriptions:"NEXORAプラン",
     choosePlan:"ニーズに合ったプランを選択してください。",
-    myWallet:"マイウォレット", packages:"クレジットパッケージ",
-    settings:"設定", language:"アプリの言語",
-    support:"NEXORAサポート", profileTitle:"ユーザーアカウント",
-    start:"利用を開始 ←", contact:"サポートに連絡"
+    economical:"お得",
+    professional:"プロフェッショナル",
+    business:"ビジネス",
+    perMonth:"/ 月",
+    starterCredits:"毎月1,000クレジット + 毎月15ボーナスクレジット",
+    starterFeature1:"基本および高度なテキストツール",
+    starterFeature2:"ドキュメント処理",
+    noAds:"広告なし",
+    selectStarter:"STARTERを選択",
+    proCredits:"毎月5,000クレジット + 毎月15ボーナスクレジット",
+    proFeature1:"高度なAIモデル",
+    proFeature2:"画像、音声、動画ツール",
+    proFeature3:"ドキュメント分析とプログラミング",
+    selectPro:"PROを選択",
+    businessCredits:"毎月15,000クレジット + 毎月15ボーナスクレジット",
+    businessFeature1:"PROの全機能",
+    businessFeature2:"専用ワークスペース",
+    businessFeature3:"チームメンバー管理",
+    businessFeature4:"自動化とレポート作成",
+    selectBusiness:"BUSINESSを選択",
+    freeNotice:"FREEプランでは毎月15ボーナスクレジットを受け取れます。新規ユーザーには登録時に150クレジットが付与されます。",
+    myWallet:"マイウォレット",
+    demoBalance:"デモ残高",
+    packages:"クレジットパッケージ",
+    pack500:"500クレジット",
+    pack1000:"1,000クレジット",
+    pack2500:"2,500クレジット",
+    pack6000:"6,000クレジット",
+    pack15000:"15,000クレジット",
+    select:"選択",
+    purchaseNotice:"このバージョンの購入はデモです。実際の決済はまだ利用できません。",
+    profileTitle:"ユーザーアカウント",
+    currentPlan:"現在のプラン:",
+    creditsLabel:"クレジット:",
+    settings:"設定",
+    appLanguage:"アプリの言語",
+    support:"NEXORAサポート",
+    contact:"サポートに連絡",
+    supportMessage:"サポート機能は今後のバージョンで利用可能になります。",
+    planSelected:"プランが選択されました。実際の決済機能は今後追加されます。",
+    packageSelected:"パッケージが選択されました。実際の購入はまだ利用できません。",
+    user:"NEXORAユーザー"
   }
 };
 
+function getTranslation(key) {
+  const languageData = translations[currentLanguage] || translations.fa;
+  return languageData[key] || translations.fa[key] || key;
+}
+
 function applyLanguage(lang) {
-  const t = translations[lang] || translations.fa;
+  if (!translations[lang]) {
+    lang = "fa";
+  }
+
+  currentLanguage = lang;
 
   document.documentElement.lang = lang;
   document.documentElement.dir =
     (lang === "fa" || lang === "ar") ? "rtl" : "ltr";
 
-  document.querySelectorAll(".nav button").forEach(button => {
-    const key = button.dataset.page;
-    const label = button.querySelector(".nav-label");
-    if (label) label.textContent = t[key];
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    const translatedText = getTranslation(key);
+
+    if (translatedText) {
+      element.textContent = translatedText;
+    }
   });
 
-  document.querySelector("#home .hero h1").innerHTML =
-    `${t.welcome} <span>${t.digital}</span>`;
+  document.title = "NEXORA | Future of Digital Work";
 
-  document.getElementById("homePopular").textContent = t.popular;
-  document.getElementById("homeAccount").textContent = t.account;
-  document.getElementById("homeSpecial").textContent = t.special;
-
-  document.querySelector("#home .hero .primary").textContent = t.start;
-  document.querySelector("#home .card .row p").textContent = t.balance;
-
-  document.querySelector("#tools h2").textContent = t.toolCenter;
-  document.querySelector("#tools > p").textContent = t.chooseTool;
-
-  document.querySelector("#plans h2").textContent = t.subscriptions;
-  document.querySelector("#plans > p").textContent = t.choosePlan;
-
-  document.querySelector("#wallet h2").textContent = t.myWallet;
-  document.querySelector("#wallet .section-title").textContent = t.packages;
-
-  document.getElementById("profileTitle").textContent = t.profileTitle;
-  document.getElementById("profileSettings").textContent = t.settings;
-  document.getElementById("languageLabel").textContent = t.language;
-  document.getElementById("supportLabel").textContent = t.support;
-  document.getElementById("supportButton").textContent = t.contact;
+  refreshBalance();
 }
 
-// ذخیره زبان انتخاب‌شده و بازیابی آن هنگام باز شدن برنامه
-const languageSelector = document.getElementById("language");
+function saveLanguage(lang) {
+  try {
+    localStorage.setItem("nexoraLanguage", lang);
+  } catch (error) {
+    console.log("Local storage is unavailable.");
+  }
 
-languageSelector.addEventListener("change", function() {
-  localStorage.setItem("nexoraLanguage", this.value);
-  applyLanguage(this.value);
+  const tg = window.Telegram?.WebApp;
+
+  if (tg && tg.CloudStorage && typeof tg.CloudStorage.setItem === "function") {
+    try {
+      tg.CloudStorage.setItem("nexoraLanguage", lang, function(error) {
+        if (error) {
+          console.log("Telegram CloudStorage save failed:", error);
+        }
+      });
+    } catch (error) {
+      console.log("Telegram CloudStorage is unavailable.");
+    }
+  }
+}
+
+function loadSavedLanguage() {
+  let localLanguage = "fa";
+
+  try {
+    const saved = localStorage.getItem("nexoraLanguage");
+
+    if (translations[saved]) {
+      localLanguage = saved;
+    }
+  } catch (error) {
+    console.log("Local storage is unavailable.");
+  }
+
+  // ابتدا زبان ذخیره‌شده روی همین دستگاه نمایش داده می‌شود.
+  const languageSelector = document.getElementById("language");
+  languageSelector.value = localLanguage;
+  applyLanguage(localLanguage);
+
+  // اگر تلگرام فضای ذخیره‌سازی ابری داشته باشد، زبان آن هم بررسی می‌شود.
+  const tg = window.Telegram?.WebApp;
+
+  if (tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === "function") {
+    try {
+      tg.CloudStorage.getItem("nexoraLanguage", function(error, value) {
+        if (!error && translations[value]) {
+          languageSelector.value = value;
+          applyLanguage(value);
+
+          try {
+            localStorage.setItem("nexoraLanguage", value);
+          } catch (storageError) {
+            console.log("Could not update local language.");
+          }
+        }
+      });
+    } catch (error) {
+      console.log("Telegram CloudStorage is unavailable.");
+    }
+  }
+}
+
+document.getElementById("language").addEventListener("change", function() {
+  const selectedLanguage = this.value;
+
+  applyLanguage(selectedLanguage);
+  saveLanguage(selectedLanguage);
 });
 
-const savedLanguage = localStorage.getItem("nexoraLanguage") || "fa";
-languageSelector.value = savedLanguage;
-applyLanguage(savedLanguage);
-
 function showPage(id, button) {
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
 
-  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+  const selectedPage = document.getElementById(id);
 
-  const target = button || document.querySelector('.nav button[data-page="' + id + '"]');
-  if (target) target.classList.add("active");
+  if (selectedPage) {
+    selectedPage.classList.add("active");
+  }
 
-  window.scrollTo({top:0, behavior:"smooth"});
+  document.querySelectorAll(".nav button").forEach(navButton => {
+    navButton.classList.remove("active");
+  });
+
+  const target = button ||
+    document.querySelector('.nav button[data-page="' + id + '"]');
+
+  if (target) {
+    target.classList.add("active");
+  }
+
+  window.scrollTo({ top:0, behavior:"smooth" });
 }
 
 function refreshBalance() {
+  const localeMap = {
+    fa:"fa-IR",
+    en:"en-US",
+    ar:"ar",
+    ja:"ja-JP"
+  };
+
+  const locale = localeMap[currentLanguage] || "fa-IR";
+  const formattedBalance = new Intl.NumberFormat(locale).format(demoBalance);
+
   ["homeBalance", "walletBalance", "profileBalance"].forEach(id => {
-    document.getElementById(id).textContent =
-      demoBalance.toLocaleString("fa-IR");
+    const element = document.getElementById(id);
+
+    if (element) {
+      element.textContent = formattedBalance;
+    }
   });
 }
 
 function choosePlan(name) {
-  alert("پلن " + name + " انتخاب شد. اتصال پرداخت واقعی در مرحله بعد انجام می‌شود.");
+  alert(name + " — " + getTranslation("planSelected"));
 }
 
 function buyCredits(name) {
-  alert("بسته " + name + " انتخاب شد. خرید واقعی هنوز فعال نشده است.");
+  alert(name + " — " + getTranslation("packageSelected"));
 }
 
-refreshBalance();
-</script>
+function showSupportMessage() {
+  alert(getTranslation("supportMessage"));
+}
 
-<script>
+// بارگذاری زبان ذخیره‌شده
+loadSavedLanguage();
+
+// اتصال به تلگرام
 const tg = window.Telegram?.WebApp;
 
 if (tg) {
@@ -453,11 +1132,13 @@ if (tg) {
     const lastName = user.last_name || "";
 
     document.getElementById("telegramName").textContent =
-      `${firstName} ${lastName}`.trim() || "کاربر NEXORA";
+      `${firstName} ${lastName}`.trim() || getTranslation("user");
   }
 
   console.log("NEXORA Telegram Mini App Connected!");
 }
+
+refreshBalance();
 </script>
 
 </body>

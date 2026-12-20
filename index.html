@@ -327,6 +327,15 @@ refreshBalance();
 
   tg.ready();
   tg.expand();
+    const user = tg.initDataUnsafe?.user;
+
+if (user) {
+  const firstName = user.first_name || "";
+  const lastName = user.last_name || "";
+
+  document.getElementById("telegramName").textContent =
+    `${firstName} ${lastName}`.trim() || "کاربر NEXORA";
+}
 
   console.log("NEXORA Telegram Mini App Connected!");
   </script>

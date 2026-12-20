@@ -273,10 +273,10 @@ footer{text-align:center;color:#647487;font-size:10px;margin-top:35px}
   <div class="card">
     <p>زبان برنامه</p>
     <select id="language" style="width:100%;padding:12px;background:#0B1420;color:white;border:1px solid #263648;border-radius:10px">
-      <option>فارسی</option>
-      <option>English</option>
-      <option>العربية</option>
-      <option>日本語</option>
+     <option value="fa">فارسی</option>
+<option value="en">English</option>
+<option value="ar">العربية</option>
+<option value="ja">日本語</option>
     </select>
     <p>پشتیبانی NEXORA</p>
     <button class="secondary" onclick="alert('بخش پشتیبانی در نسخه بعدی فعال می‌شود.')">ارتباط با پشتیبانی</button>
@@ -296,6 +296,146 @@ footer{text-align:center;color:#647487;font-size:10px;margin-top:35px}
 
 <script>
 let demoBalance = 150;
+  const translations = {
+  fa: {
+    home: "خانه",
+    tools: "ابزارها",
+    plans: "اشتراک",
+    wallet: "کیف پول",
+    profile: "حساب",
+    welcome: "دنیای جدید",
+    digital: "امکانات دیجیتال",
+    popular: "خدمات محبوب",
+    account: "حساب شما",
+    balance: "اعتبار حساب",
+    special: "پیشنهاد ویژه",
+    toolCenter: "مرکز ابزارهای NEXORA",
+    chooseTool: "ابزار موردنظر خود را انتخاب کنید.",
+    subscriptions: "اشتراک‌های NEXORA",
+    choosePlan: "پلن متناسب با نیاز خود را انتخاب کنید.",
+    myWallet: "کیف پول من",
+    packages: "بسته‌های خرید اعتبار",
+    settings: "تنظیمات",
+    language: "زبان برنامه",
+    support: "پشتیبانی NEXORA"
+  },
+  en: {
+    home: "Home",
+    tools: "Tools",
+    plans: "Plans",
+    wallet: "Wallet",
+    profile: "Account",
+    welcome: "A New World",
+    digital: "Digital Possibilities",
+    popular: "Popular Services",
+    account: "Your Account",
+    balance: "Account Credits",
+    special: "Special Offer",
+    toolCenter: "NEXORA Tools Center",
+    chooseTool: "Choose your desired tool.",
+    subscriptions: "NEXORA Plans",
+    choosePlan: "Choose a plan that suits your needs.",
+    myWallet: "My Wallet",
+    packages: "Credit Packages",
+    settings: "Settings",
+    language: "App Language",
+    support: "NEXORA Support"
+  },
+  ar: {
+    home: "الرئيسية",
+    tools: "الأدوات",
+    plans: "الاشتراكات",
+    wallet: "المحفظة",
+    profile: "الحساب",
+    welcome: "عالم جديد",
+    digital: "الإمكانيات الرقمية",
+    popular: "الخدمات الشائعة",
+    account: "حسابك",
+    balance: "رصيد الحساب",
+    special: "عرض خاص",
+    toolCenter: "مركز أدوات NEXORA",
+    chooseTool: "اختر الأداة التي تريدها.",
+    subscriptions: "اشتراكات NEXORA",
+    choosePlan: "اختر الخطة المناسبة لك.",
+    myWallet: "محفظتي",
+    packages: "باقات الرصيد",
+    settings: "الإعدادات",
+    language: "لغة التطبيق",
+    support: "دعم NEXORA"
+  },
+  ja: {
+    home: "ホーム",
+    tools: "ツール",
+    plans: "プラン",
+    wallet: "ウォレット",
+    profile: "アカウント",
+    welcome: "新しい世界",
+    digital: "デジタルの可能性",
+    popular: "人気サービス",
+    account: "あなたのアカウント",
+    balance: "アカウント残高",
+    special: "特別オファー",
+    toolCenter: "NEXORAツールセンター",
+    chooseTool: "ツールを選択してください。",
+    subscriptions: "NEXORAプラン",
+    choosePlan: "ニーズに合ったプランを選択してください。",
+    myWallet: "マイウォレット",
+    packages: "クレジットパッケージ",
+    settings: "設定",
+    language: "アプリの言語",
+    support: "NEXORAサポート"
+  }
+};
+
+function applyLanguage(lang) {
+  const t = translations[lang] || translations.fa;
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir =
+    (lang === "fa" || lang === "ar") ? "rtl" : "ltr";
+
+  document.querySelectorAll(".nav button").forEach(button => {
+    const key = button.dataset.page;
+    button.lastChild.textContent = t[key];
+  });
+
+  document.querySelector("#home .hero h1").innerHTML =
+    `${t.welcome} <span>${t.digital}</span>`;
+
+  document.querySelector("#home .row .section-title").textContent = t.popular;
+  document.querySelector("#home .hero .primary").textContent =
+    lang === "fa" ? "شروع استفاده ←" :
+    lang === "ar" ? "ابدأ الاستخدام ←" :
+    lang === "ja" ? "利用を開始 ←" : "Get Started →";
+
+  document.querySelector("#home > h2:nth-of-type(1)").textContent = t.account;
+  document.querySelector("#home > .card .row p").textContent = t.balance;
+  document.querySelector("#home > h2:nth-of-type(2)").textContent = t.special;
+
+  document.querySelector("#tools h2").textContent = t.toolCenter;
+  document.querySelector("#tools > p").textContent = t.chooseTool;
+  document.querySelector("#plans h2").textContent = t.subscriptions;
+  document.querySelector("#plans > p").textContent = t.choosePlan;
+  document.querySelector("#wallet h2").textContent = t.myWallet;
+  document.querySelector("#wallet .section-title").textContent = t.packages;
+  document.querySelector("#profile > h2").textContent =
+    lang === "fa" ? "حساب کاربری" :
+    lang === "ar" ? "حساب المستخدم" :
+    lang === "ja" ? "ユーザーアカウント" : "User Account";
+
+  document.querySelector("#profile .section-title").textContent = t.settings;
+  document.querySelector("#profile .card > p:first-child").textContent = t.language;
+  document.querySelector("#profile .card > p:nth-of-type(2)").textContent = t.support;
+
+  document.querySelector("#profile .card button").textContent =
+    lang === "fa" ? "ارتباط با پشتیبانی" :
+    lang === "ar" ? "اتصل بالدعم" :
+    lang === "ja" ? "サポートに連絡" : "Contact Support";
+}
+
+document.getElementById("language").addEventListener("change", function() {
+  applyLanguage(this.value);
+});
 
 function showPage(id,button){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));

@@ -216,7 +216,7 @@ footer {
   <h2 class="section-title" data-i18n="yourAccount">حساب شما</h2>
   <div class="card">
     <p data-i18n="balanceTitle">موجودی اعتبار حساب</p>
-    <div class="balance" id="homeBalance">در حال دریافت...</div>
+    <div class="balance" id="homeBalance">—</div>
     <span class="badge" id="homePlan">FREE</span>
   </div>
 </section>
@@ -287,9 +287,7 @@ footer {
     <h3>STARTER</h3>
     <div class="price">$4.99 <small>/ month</small></div>
     <p>1,000 + 15 Credits / Month</p>
-    <button class="secondary" onclick="choosePlan('STARTER')" data-i18n="select">
-      انتخاب
-    </button>
+    <button class="secondary" onclick="choosePlan('STARTER')" data-i18n="select">انتخاب</button>
   </div>
 
   <div class="card">
@@ -297,9 +295,7 @@ footer {
     <h3>PRO</h3>
     <div class="price">$14.99 <small>/ month</small></div>
     <p>5,000 + 15 Credits / Month</p>
-    <button class="secondary" onclick="choosePlan('PRO')" data-i18n="select">
-      انتخاب
-    </button>
+    <button class="secondary" onclick="choosePlan('PRO')" data-i18n="select">انتخاب</button>
   </div>
 
   <div class="card">
@@ -307,9 +303,7 @@ footer {
     <h3>BUSINESS</h3>
     <div class="price">$39.99 <small>/ month</small></div>
     <p>15,000 + 15 Credits / Month</p>
-    <button class="secondary" onclick="choosePlan('BUSINESS')" data-i18n="select">
-      انتخاب
-    </button>
+    <button class="secondary" onclick="choosePlan('BUSINESS')" data-i18n="select">انتخاب</button>
   </div>
 
   <div class="notice" data-i18n="paymentNotice">
@@ -323,7 +317,7 @@ footer {
 
   <div class="card">
     <p data-i18n="balanceTitle">موجودی اعتبار حساب</p>
-    <div class="balance" id="walletBalance">در حال دریافت...</div>
+    <div class="balance" id="walletBalance">—</div>
     <p>Plan: <strong id="walletPlan">FREE</strong></p>
   </div>
 
@@ -378,7 +372,7 @@ footer {
     <h3 id="telegramName">NEXORA User</h3>
     <p>Plan: <strong id="profilePlan">FREE</strong></p>
     <p data-i18n="balanceTitle">موجودی اعتبار حساب</p>
-    <div class="balance" id="profileBalance">در حال دریافت...</div>
+    <div class="balance" id="profileBalance">—</div>
   </div>
 
   <h3 class="section-title" data-i18n="settings">تنظیمات</h3>
@@ -519,12 +513,16 @@ ja: {
 };
 
 function t(key) {
-  return translations[currentLanguage][key] || translations.fa[key] || key;
+  const language = translations[currentLanguage] || translations.fa;
+  return language[key] || translations.fa[key] || key;
 }
 
 function applyLanguage(lang) {
   if (!translations[lang]) lang = "fa";
   currentLanguage = lang;
+
+  const languageSelector = document.getElementById("language");
+  if (languageSelector) languageSelector.value = lang;
 
   document.documentElement.lang = lang;
   document.documentElement.dir =
@@ -598,25 +596,30 @@ function loadLanguage() {
   } catch(e) {}
 
   const selector = document.getElementById("language");
-  selector.value = lang;
+  if (selector) selector.value = lang;
   applyLanguage(lang);
 
   const tg = window.Telegram?.WebApp;
   if (tg?.CloudStorage?.getItem) {
     tg.CloudStorage.getItem("nexoraLanguage",(error,value)=>{
       if (!error && translations[value]) {
-        selector.value = value;
+        if (selector) selector.value = value;
         applyLanguage(value);
-        try { localStorage.setItem("nexoraLanguage",value); } catch(e) {}
+        try {
+          localStorage.setItem("nexoraLanguage",value);
+        } catch(e) {}
       }
     });
   }
 }
 
-document.getElementById("language").addEventListener("change",function() {
-  applyLanguage(this.value);
-  saveLanguage(this.value);
-});
+const languageSelector = document.getElementById("language");
+if (languageSelector) {
+  languageSelector.addEventListener("change", function() {
+    applyLanguage(this.value);
+    saveLanguage(this.value);
+  });
+}
 
 function choosePlan(name) {
   alert(name + " — " + t("planSelected"));
@@ -660,7 +663,12 @@ async function loadAccountFromServer() {
       throw new Error(result.error || "Account loading failed");
     }
 
-    accountBalance = Number(result.user.credits);
+    const receivedCredits = Number(result.user.credits);
+    if (!Number.isFinite(receivedCredits) || receivedCredits < 0) {
+      throw new Error("Invalid account balance received");
+    }
+
+    accountBalance = receivedCredits;
     accountPlan = String(result.user.plan || "FREE");
     accountLoaded = true;
 
